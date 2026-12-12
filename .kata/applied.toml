@@ -1,15 +1,15 @@
 preset = "github.com/yukimemi/pj-presets:nvim"
-applied_at = "2026-11-12T03:22:36.806407306Z"
+applied_at = "2026-12-12T03:27:02.332026133Z"
 
 [[templates]]
 source = "github.com/yukimemi/pj-base"
-rev = "319784779fae0b010db4973f99fe2a967e0122c7"
+rev = "2bfeb32ed9befa8f3c410ed29a3954ee286d19e8"
 version = "0.18.0"
 
 [[templates]]
 source = "github.com/yukimemi/pj-nvim"
-rev = "21e89d4965af92556f58cea4a80469e86d87fe9e"
-version = "0.1.0"
+rev = "493ced1fdab13069245cd4ec3c5d208e7241e27f"
+version = "0.2.0"
 
 [files.".agents/skills/renri/SKILL.md"]
 once_applied = true
@@ -27,13 +27,16 @@ content_hash = "486c974de88903113ed99b4e643432b7050e88f1031276f5263e8da7b43fe11e
 content_hash = "6d380d1ecc2f882c2011429d548a6f3c774b74f0c757d884453e4667172acc2a"
 
 [files.".github/workflows/apm-bump.yml"]
-content_hash = "0ac5ed2847ab6e1041e34209dcc2396a582722ea9537d03bd950e1db1851a4b7"
+content_hash = "0a0c9c6b744b1fe50665481a003c5b595922e2c811428b6cb35bfb8e79434c15"
+
+[files.".github/workflows/auto-tag.yml"]
+content_hash = "022fbfe1cb9f3bf6a8589a908f4ed43ca3fc40f8011d472291c11dea96d0af3c"
 
 [files.".github/workflows/ci.yml"]
-content_hash = "982679aec39974a97810ba68aa203d2358cfe33d0b6f73bfcb9e5f6881a20157"
+content_hash = "a7bf75e8aa95ac83ca3c5f4ac112a3474c9db619e37435dded4575870ecfa91a"
 
 [files.".github/workflows/kata-apply.yml"]
-content_hash = "7000353151b01b5d14cb8f56e314b1a25b020e22bdf5842dcaf5686efb59facb"
+content_hash = "c47add76ce8c17a0fff04bc18d2bbd8fe8c3cd03cd93fbe24a16ec4ba162aff4"
 
 [files.".gitignore"]
 content_hash = "4bebd1c3417c33f9d1c51f011694f6d82b098bbb1a5a102ba56e97ab01a866ef"
@@ -48,7 +51,7 @@ content_hash = "7f28594ddc3ea22d04619cdafab44c597e555f9f9d396100b417fde702b4bfd0
 once_applied = true
 
 [files."AGENTS.md"]
-content_hash = "24c56815818500f0a64ad9f9c5b9b0a18a1e08e688e11fdb6c418891bdc4cdb7"
+content_hash = "0ec6d61e7bbc6a299bed3deeb53487faa7bf29e1d77f133bfa5ef1b3550e80a3"
 
 [files."GEMINI.md"]
 content_hash = "3670f70a2f0be4013926bab6e878b90a42ad64c17899080aef4d193b246fa390"
