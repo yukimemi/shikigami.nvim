@@ -70,6 +70,15 @@ noise to ignore.
   is given, which would open a PR nobody asked for. `--merge none`
   overrides it for that one invocation and leaves the branch for the
   operator to turn into a PR themselves.
+- **Use immediate dispatch for hand-invoked reviews.** Run
+  `magi review <branch> --merge none`, then promote its printed task
+  ID with `magi task immediate <id>` from another shell if it is
+  still queued. `magi review` itself files an urgent task rather
+  than accepting an `--immediate` flag. If it has already started,
+  leave it running. The owner authorizes immediate mode for these
+  reviews: do not wait for the ordinary or urgent concurrency slots.
+  Immediate dispatch neither interrupts existing workers nor bypasses
+  repository coordination, quota, resource, or merge-approval gates.
 - What the loop actually does: each reviewer gets its **own detached
   worktree pinned at the commit under review** (no reviewer can
   perturb the tree, and the fixer never races one); `verify.e2e` runs
@@ -318,6 +327,26 @@ pinned in `.kata/vars.toml` and bumped by Renovate, so don't edit
 them inline in the workflow — the bump would be clobbered on the
 next apply.
 
+### Releasing: `VERSION` bump PR + auto-tag
+
+A Neovim plugin has no manifest, so its version is a top-level
+`VERSION` file holding just `X.Y.Z` (or `X.Y.Z-pre`). The
+kata-managed `.github/workflows/auto-tag.yml` (source:
+`yukimemi/pj-nvim/.github/workflows/auto-tag.yml.tera`) watches
+`main`; when a commit changes `VERSION`, it pushes `vX.Y.Z` and
+publishes a GitHub Release with generated notes (a `-pre` version is
+marked prerelease). **Do not run `git tag` by hand.**
+
+- Cut a release with a `chore/release-vX.Y.Z` PR whose diff is the
+  `VERSION` change. Adding the file is the first release.
+- A repo without `VERSION` never tags; users keep tracking `main`.
+- Tags matter to plugin managers that pin releases (lazy.nvim's
+  `version = "*"` resolves the latest semver tag).
+- The workflow pushes with `KATA_APPLY_TOKEN` (below), so the tag can
+  fire downstream workflows the way pj-rust's tag fires release.yml.
+- `.github/workflows/auto-tag.yml` is overwritten on every apply, like
+  `ci.yml`.
+
 ### Auto-merge preconditions (one-time, per repository)
 
 Merging is GitHub's native auto-merge, armed by Renovate
@@ -329,8 +358,9 @@ and pj-denops lines:
 
 * **`KATA_APPLY_TOKEN` secret** — a PAT with write access to the repo.
   `kata-apply.yml` / `apm-bump.yml` check out and push with it rather
-  than `GITHUB_TOKEN`, whose pushes never trigger CI. Without it the
-  job dies at checkout with `Input required and not supplied: token`.
+  than `GITHUB_TOKEN`, whose pushes never trigger CI, and `auto-tag.yml`
+  pushes release tags with it. Without it the job dies at checkout with
+  `Input required and not supplied: token`.
 * **`allow_auto_merge` enabled** on the repository.
 * **Branch protection on `main`** requiring `test (ubuntu-latest /
   nvim stable)` and `stylua`. GitHub only arms auto-merge on a pull
