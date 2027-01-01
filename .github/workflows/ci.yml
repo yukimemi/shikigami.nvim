@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7.0.1
 
-      - uses: rhysd/action-setup-vim@v1.6.1
+      - uses: rhysd/action-setup-vim@v1.6.2
         if: runner.os != 'Windows'
         with:
           neovim: true
